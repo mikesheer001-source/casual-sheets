@@ -52,7 +52,7 @@ export function ReadCellButton({ disabled }: { disabled: boolean }) {
     const range = cell ? sheet?.getRange(cell.actualRow, cell.actualColumn) : sheet?.getActiveRange();
     const text = getDisplayValueFromCell(range?.getCellData()).trim();
     if (!text) {
-      toast.info('This cell is empty', { skipActivityLog: true });
+      toast.info('This cell is empty');
       return;
     }
 
