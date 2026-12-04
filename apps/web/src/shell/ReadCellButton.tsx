@@ -17,7 +17,6 @@
 import { getDisplayValueFromCell } from '@univerjs/core';
 import { useEffect, useRef, useState } from 'react';
 import { useUniverAPI } from '../use-univer';
-import { Icon } from './Icon';
 import { Tooltip } from './Tooltip';
 import { useToast } from './toast/toast-context';
 
@@ -94,7 +93,26 @@ export function ReadCellButton({ disabled }: { disabled: boolean }) {
         onMouseDown={(event) => event.preventDefault()}
         onClick={readCell}
       >
-        <Icon name={reading ? 'stop' : 'volume_up'} size="sm" />
+        <svg
+          aria-hidden="true"
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
+          {reading ? (
+            <rect x="6" y="6" width="12" height="12" rx="1" />
+          ) : (
+            <>
+              <path d="M11 5 6 9H3v6h3l5 4z" />
+              <path d="M15 9a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12" />
+            </>
+          )}
+        </svg>
       </button>
     </Tooltip>
   );

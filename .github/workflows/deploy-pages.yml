@@ -2,7 +2,7 @@ name: Deploy web to GitHub Pages
 
 on:
   push:
-    branches: [main]
+    branches: [spreadsheet-site]
   workflow_dispatch:
 
 permissions:
@@ -11,7 +11,7 @@ permissions:
   id-token: write
 
 # Allow only one concurrent deployment; cancel any in-progress run when a
-# new push arrives so we always publish the latest main.
+# new push arrives so we always publish the latest development branch.
 concurrency:
   group: pages
   cancel-in-progress: true
@@ -53,44 +53,13 @@ jobs:
 
       - name: Build web
         env:
-          # Canonical URL is the apex of the subdomain — sheet.casualoffice.org/
-          # — so assets are root-relative. A small /sheets/ redirect (added
-          # below) keeps the GitHub-provided URL working
-          # (CasualOffice.github.io/sheets/ → 301 → sheet.casualoffice.org/sheets/
-          # → redirect → /).
-          PAGES_BASE: /
+          PAGES_BASE: /${{ github.event.repository.name }}/
         run: pnpm --filter @sheet/web build
-
-      - name: Assemble Pages artifact
-        # CNAME tells GitHub Pages which host to serve; without it in every
-        # deploy, the custom-domain config in the Pages UI gets dropped.
-        # The /sheets/index.html redirect makes the CasualOffice.github.io URL
-        # land on the app instead of 404.
-        run: |
-          set -euo pipefail
-          mkdir -p public/sheets
-          cp -R apps/web/dist/. public/
-          echo "sheet.casualoffice.org" > public/CNAME
-          cat > public/sheets/index.html <<'HTML'
-          <!doctype html>
-          <html lang="en">
-            <head>
-              <meta charset="utf-8" />
-              <title>Casual Sheets</title>
-              <meta http-equiv="refresh" content="0; url=/" />
-              <link rel="canonical" href="https://sheet.casualoffice.org/" />
-              <script>location.replace('/');</script>
-            </head>
-            <body>
-              <p>Redirecting to <a href="/">sheet.casualoffice.org</a>…</p>
-            </body>
-          </html>
-          HTML
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: public
+          path: apps/web/dist
 
   deploy:
     needs: build
