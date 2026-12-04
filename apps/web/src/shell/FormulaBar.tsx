@@ -36,6 +36,7 @@ import {
   type CommitDirection,
 } from './cell-actions';
 import { Icon } from './Icon';
+import { ReadCellButton } from './ReadCellButton';
 import { Tooltip } from './Tooltip';
 import {
   expandFunctionArgsAtCaret,
@@ -597,6 +598,7 @@ export function FormulaBar() {
             fx
           </button>
         </Tooltip>
+        <ReadCellButton disabled={!ready || editing} />
       </div>
 
       <input
